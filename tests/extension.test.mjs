@@ -153,6 +153,50 @@ test('saved preference applies and keyboard resize persists', async () => {
     f.dom.window.close();
   }
 });
+test('one arrow press shrinks a panel capped by the viewport', async () => {
+  const f = fixture('theater');
+  try {
+    f.w.innerWidth = 1000;
+    f.values().patreonTheater.width = 600;
+    f.start();
+    await settle();
+    const divider = f.get().querySelector('[role=separator]');
+    const press = (key) => divider.dispatchEvent(new f.w.KeyboardEvent('keydown', { key }));
+    const width = () => f.w.document.documentElement.style.getPropertyValue('--pt-panel');
+    assert.equal(width(), '450px');
+    press('ArrowRight');
+    assert.equal(width(), '430px');
+    assert.equal(divider.getAttribute('aria-valuenow'), '430');
+    press('End');
+    assert.equal(width(), '450px');
+    press('ArrowRight');
+    assert.equal(width(), '430px');
+    await new Promise((r) => setTimeout(r, 250));
+    assert.equal(f.values().patreonTheater.width, 430);
+  } finally {
+    f.dom.window.close();
+  }
+});
+test('divider reports the usable width after navigation and window resizing', async () => {
+  const f = fixture('theater');
+  try {
+    f.w.innerWidth = 1072;
+    const rail = f.w.document.querySelector('.site-rail');
+    rail.getBoundingClientRect = () => ({
+      left: 0, right: 72, top: 0, bottom: 768, width: 72, height: 768,
+    });
+    f.start();
+    await settle();
+    const divider = f.get().querySelector('[role=separator]');
+    assert.equal(divider.getAttribute('aria-valuemax'), '450');
+    f.w.innerWidth = 1600;
+    f.w.dispatchEvent(new f.w.Event('resize'));
+    assert.equal(divider.getAttribute('aria-valuemax'), '600');
+    assert.equal(divider.getAttribute('aria-valuenow'), '360');
+  } finally {
+    f.dom.window.close();
+  }
+});
 test('comments remount is detected and old nodes restored', async () => {
   const f = fixture('theater');
   try {
