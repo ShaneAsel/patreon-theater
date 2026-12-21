@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Patreon Theater — local test fixture</title
+  ><style>
+    :root {
+      color-scheme: dark;
+      --global-bg-base-default: #202024;
+      --global-bg-pageAlt-default: #141417;
+      --global-content-regular-default: #f4f4f5;
+      --global-border-muted-default: #ffffff20;
+      --global-bg-base-hover: #343439;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #141417;
+      color: #f4f4f5;
+      font: 14px/1.5 system-ui;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 72px;
+      right: 0;
+      z-index: 10000;
+      background: #080809;
+      padding: 18px 28px;
+      border-bottom: 1px solid #ffffff20;
+    }
+    .site-rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 72px;
+      background: #222;
+      z-index: 10000;
+      padding: 20px 12px;
+    }
+    main {
+      max-width: 720px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+    .VideoPlayer-module__fixture__aspectRatioContainer {
+      position: relative;
+      aspect-ratio: 16/9;
+    }
+    .VideoPlayerRoot-module__fixture__root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #08080a;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .videoArea {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .art {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 50%, #4d4c7a, transparent 60%),
+        radial-gradient(ellipse at 90% 0%, #446358, transparent 60%), #15151e;
+      text-align: center;
+    }
+    .art strong {
+      font-size: clamp(25px, 5vw, 64px);
+      letter-spacing: -0.06em;
+    }
+    .art span {
+      letter-spacing: 0.22em;
+      font-size: 12px;
+      opacity: 0.65;
+    }
+    .controls {
+      height: 42px;
+      padding: 8px 16px;
+      display: flex;
+      gap: 18px;
+      background: #111;
+    }
+    button,
+    select,
+    textarea {
+      font: inherit;
+      color: inherit;
+      background: #ffffff0b;
+      border: 1px solid #ffffff20;
+      border-radius: 7px;
+      padding: 6px 10px;
+    }
+    button {
+      cursor: pointer;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+    textarea {
+      width: 100%;
+      min-height: 52px;
+      resize: vertical;
+    }
+    .comment-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .comment {
+      padding: 16px 0;
+      border-bottom: 1px solid #ffffff13;
+    }
+    .comment p {
+      margin: 8px 0;
+    }
+    .comment small {
+      opacity: 0.5;
+    }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      display: inline-grid;
+      place-content: center;
+      background: #ffffff15;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .reply {
+      margin: 8px 0 0 22px;
+    }
+    .reply[hidden] {
+      display: none;
+    }
+    footer {
+      padding: 20px;
+      color: #999;
+    }
+    .test-tools {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      background: #000;
+      font-size: 11px;
+    }</style
+  ><link rel="stylesheet" href="/dist/content.css" />
+  <body>
+    <aside class="site-rail" aria-label="Member navigation">
+      ◉<br /><br /><a id="nav-home" href="/feed" aria-label="Home">⌂</a><br /><br />☰
+    </aside>
+    <nav>
+      ◉ Patreon
+      <span style="float: right; opacity: 0.5"
+        >Local synthetic fixture · no account or media access</span
+      >
+    </nav>
+    <main id="main-content">
+      <article data-tag="post-card">
+        <div class="media-shell">
+          <div class="VideoPlayer-module__fixture__aspectRatioContainer">
+            <div class="VideoPlayerRoot-module__fixture__root" role="application">
+              <div class="videoArea">
+                <video aria-label="Fixture video" controls></video>
+                <div class="art">
+                  <span>THE CREATOR'S ROOM</span><strong>Stay for the conversation.</strong
+                  ><span>EPISODE 08 · SYNTHETIC PREVIEW</span>
+                </div>
+              </div>
+              <div class="controls">
+                <button id="play">▶</button><span>24:18 / 1:08:42</span
+                ><span style="margin-left: auto">CC　 ⚙　 ⛶</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <h1>Inside the creative process — Episode 08: a longer conversation with our special guest about filmmaking, storytelling, and what happens behind the scenes</h1>
+        <a aria-label="Link to creator's page">The Creator’s Room</a>
+        <p>Behind the scenes, good questions, and a few unexpected detours.</p>
+        <div
+          id="content-card-comment-thread-container"
+          data-tag="content-card-comment-thread-container"
+        >
+          <div class="comment-box">
+            <div class="header">
+              <h2>24 comments</h2>
+              <select aria-label="Sort comments">
+                <option>Top comments</option>
+                <option>Newest first</option>
+              </select>
+            </div>
+            <div class="composer">
+              <label for="comment-section-input-fixture">Join the conversation</label
+              ><textarea
+                id="comment-section-input-fixture"
+                data-tag="comment-field"
+                placeholder="Add a comment…"
+              ></textarea
+              ><button id="submit">Post</button><output id="posted"></output>
+            </div>
+            <div
+              class="CommentThread-module__fixture__impressionsWrapper"
+              data-tag="comment-list"
+            ></div>
+          </div>
+        </div>
+      </article>
+      <footer>Related posts</footer>
+    </main>
+    <div class="test-tools">
+      <button id="spa">Simulate next post</button><button id="feed">Simulate feed</button
+      ><button id="replace">Replace comments</button
+      ><button id="remove">Remove comments</button>
+    </div>
+    <script src="/tests/fixture.js"></script>
+    <script src="/dist/content.js"></script>
+  </body>
+</html>

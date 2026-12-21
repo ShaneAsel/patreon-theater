@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Patreon Theater</title
+  ><link rel="stylesheet" href="popup.css" />
+  <body>
+    <header>
+      <img src="icons/icon48.png" alt="" />
+      <div>
+        <h1>Patreon Theater</h1>
+        <p>A little more room to watch.</p>
+      </div>
+    </header>
+    <fieldset>
+      <legend>Preferred viewing mode</legend>
+      <label
+        ><input type="radio" name="mode" value="standard" /> Standard
+        <small>Original Patreon layout</small></label
+      ><label
+        ><input type="radio" name="mode" value="theater" /> Theater
+        <small>Wide video, comments alongside</small></label
+      ><label
+        ><input type="radio" name="mode" value="cinema" /> Cinema
+        <small>Just the video</small></label
+      >
+    </fieldset>
+    <label class="width"
+      >Comments width <output id="width-value">360 px</output
+      ><input
+        id="width"
+        type="range"
+        min="280"
+        max="600"
+        step="20"
+        aria-label="Comments width"
+    /></label>
+    <p id="status" role="status">Open a Patreon video post to use the on-page controls.</p>
+    <footer>
+      Alt + Shift + T switches modes.<br />Esc returns to Standard outside text fields.<br /><br />Independent
+      extension. Not affiliated with Patreon.
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>

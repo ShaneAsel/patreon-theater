@@ -1,0 +1,119 @@
+/* Native nodes never leave their React-owned parents. Every rule is opt-in. */
+html[data-pt-mode] {
+  overflow: hidden !important;
+}
+html[data-pt-mode] body {
+  overflow: hidden !important;
+}
+/* Inert prevents focus but does not prevent high-z-index navigation from painting. */
+.pt-background,
+.pt-background * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.pt-unclip {
+  transform: none !important;
+  translate: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  content-visibility: visible !important;
+  will-change: auto !important;
+  overflow: visible !important;
+  isolation: auto !important;
+  z-index: auto !important;
+}
+html[data-pt-mode] .pt-player {
+  position: fixed !important;
+  left: var(--pt-video-left) !important;
+  top: var(--pt-video-top) !important;
+  width: var(--pt-video-w) !important;
+  height: var(--pt-video-h) !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  z-index: 100 !important;
+  background: #000 !important;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #ffffff12;
+}
+.pt-player::before {
+  display: none !important;
+}
+.pt-player video,
+video.pt-player {
+  object-fit: contain !important;
+}
+html[data-pt-mode] .pt-player:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  inset: 0 !important;
+  border-radius: 0 !important;
+}
+.pt-comments {
+  position: fixed !important;
+  top: 24px !important;
+  right: 24px !important;
+  bottom: var(--pt-controls-space, 82px) !important;
+  left: auto !important;
+  width: var(--pt-panel) !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 16px !important;
+  box-sizing: border-box !important;
+  z-index: 100 !important;
+  border: 1px solid var(--global-border-muted-default, #444) !important;
+  border-radius: 12px !important;
+  background: var(--global-bg-base-default, #1c1c1c) !important;
+  color: var(--global-content-regular-default, #eee);
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.pt-hidden-comments {
+  display: none !important;
+}
+.pt-comment-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+}
+.pt-comments.pt-comment-layout {
+  overflow: hidden !important;
+}
+.pt-thread {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  order: 1 !important;
+}
+.pt-composer {
+  flex: 0 0 auto !important;
+  order: 2 !important;
+  max-height: 38% !important;
+  overflow: auto !important;
+  margin: 0 !important;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--global-border-muted-default, #444);
+  background: var(--global-bg-base-default, #1c1c1c);
+}
+@media (max-width: 760px) {
+  .pt-comments {
+    top: calc(28px + var(--pt-info-h, 62px) + var(--pt-video-h)) !important;
+    bottom: var(--pt-controls-space, 82px) !important;
+    left: calc(var(--pt-left, 0px) + 12px) !important;
+    right: 12px !important;
+    width: auto !important;
+    padding: 12px !important;
+  }
+}
