@@ -134,7 +134,6 @@ function createUI() {
   divider.setAttribute('aria-label', 'Comments panel width');
   divider.setAttribute('aria-orientation', 'vertical');
   divider.setAttribute('aria-valuemin', '280');
-  divider.setAttribute('aria-valuemax', '600');
   let dragging = false;
   divider.addEventListener('pointerdown', (e) => {
     if (e.button !== 0) return;
@@ -163,14 +162,19 @@ function createUI() {
     save();
   });
   divider.addEventListener('keydown', (e) => {
-    let w = settings.width;
+    // A saved width can exceed the space left beside the video.
+    const current = Number(divider.getAttribute('aria-valuenow'));
+    const maximum = Number(divider.getAttribute('aria-valuemax'));
+    let w = current;
     if (e.key === 'ArrowLeft') w += 20;
     else if (e.key === 'ArrowRight') w -= 20;
     else if (e.key === 'Home') w = 280;
-    else if (e.key === 'End') w = 600;
+    else if (e.key === 'End') w = maximum;
     else return;
     e.preventDefault();
-    settings.width = normalize({ width: w }).width;
+    const next = Math.min(maximum, normalize({ width: w }).width);
+    if (next === current) return;
+    settings.width = next;
     size();
     save();
   });
@@ -223,6 +227,7 @@ function size() {
     '--pt-video-top',
     `${narrow ? 16 : 24 + (availableH - height) / 2}px`,
   );
+  ui?.divider.setAttribute('aria-valuemax', String(Math.round(panelWidth(600, usable))));
   ui?.divider.setAttribute('aria-valuenow', String(panel));
 }
 function render() {
